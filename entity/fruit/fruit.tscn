@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://4o4nmak6ogym"]
+
+[ext_resource type="Texture2D" uid="uid://b2rfn78xi1h1d" path="res://assets/snake.png" id="1_fgk12"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip6gg"]
+atlas = ExtResource("1_fgk12")
+region = Rect2(0, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yqi3"]
+atlas = ExtResource("1_fgk12")
+region = Rect2(8, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vhaa"]
+atlas = ExtResource("1_fgk12")
+region = Rect2(16, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08ckd"]
+atlas = ExtResource("1_fgk12")
+region = Rect2(24, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmoy4"]
+atlas = ExtResource("1_fgk12")
+region = Rect2(40, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tkdk"]
+atlas = ExtResource("1_fgk12")
+region = Rect2(48, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbmnw"]
+atlas = ExtResource("1_fgk12")
+region = Rect2(56, 48, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kiu7q"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_ip6gg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yqi3")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_8vhaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08ckd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmoy4")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_8tkdk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_fbmnw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Fruit" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_kiu7q")
+autoplay = "default"
+frame_progress = 0.21255547

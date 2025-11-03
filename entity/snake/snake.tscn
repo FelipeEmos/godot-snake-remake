@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpr4jvl3yf1pa"]
+
+[ext_resource type="Script" uid="uid://bncaycddel7o4" path="res://entity/snake/snake-body.gd" id="1_inra4"]
+[ext_resource type="PackedScene" uid="uid://pmey5u8ejpu1" path="res://entity/snake-segment/snake-segment.tscn" id="2_817rc"]
+
+[node name="Snake" type="Node2D"]
+
+[node name="SnakeBody" type="Node" parent="."]
+script = ExtResource("1_inra4")
+segment_scene = ExtResource("2_817rc")
+segments = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 1)])

@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3 uid="uid://pmey5u8ejpu1"]
+
+[ext_resource type="Script" uid="uid://crmmyf1jj1l3k" path="res://entity/snake-segment/snake_segment.gd" id="1_6g8xw"]
+[ext_resource type="Texture2D" uid="uid://b2rfn78xi1h1d" path="res://assets/snake.png" id="1_w4rv2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g8xw"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(40, 24, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60hhl"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(0, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hund8"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(8, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1v75"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kerhy"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ds8ic"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2ty1"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugapj"]
+atlas = ExtResource("1_w4rv2")
+region = Rect2(0, 16, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jwa1m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g8xw")
+}],
+"loop": true,
+"name": &"_error",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60hhl")
+}],
+"loop": true,
+"name": &"body",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hund8")
+}],
+"loop": true,
+"name": &"body_corner",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1v75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kerhy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ds8ic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2ty1")
+}],
+"loop": true,
+"name": &"head",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugapj")
+}],
+"loop": true,
+"name": &"tail",
+"speed": 5.0
+}]
+
+[node name="SnakePart" type="Node2D" node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("1_6g8xw")
+previous = 4
+animated_sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+rotation = 4.712389
+sprite_frames = SubResource("SpriteFrames_jwa1m")
+animation = &"head"
+autoplay = "head"
