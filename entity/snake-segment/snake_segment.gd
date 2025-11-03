@@ -2,7 +2,8 @@
 extends Node2D
 class_name SnakeSegment
 
-enum Direction { NULL, UP, DOWN, LEFT, RIGHT }
+const Direction = preload("res://core/utils/direction.gd").Direction
+const DebugArrowScene = preload("res://debug/debug-arrow/debug-arrow.tscn")
 
 @export var previous: Direction = Direction.NULL:
 	set(value):
@@ -17,8 +18,15 @@ enum Direction { NULL, UP, DOWN, LEFT, RIGHT }
 @export var animated_sprite: AnimatedSprite2D
 
 
+func set_directions(_previous: Direction, _next: Direction):
+	previous = _previous
+	next = _next
+
+
 func _ready() -> void:
 	assert(animated_sprite)
+	if not Engine.is_editor_hint():
+		update_current_state()
 
 
 enum SegmentType {
@@ -60,15 +68,14 @@ var current_state: SegmentState
 
 
 func update_current_state():
-	print("update_current_state")
 	current_state = get_segment_state()
-
-	print("ANIMATED SPRITE: ", %AnimatedSprite2D)
 
 	if animated_sprite:
 		animated_sprite.flip_h = current_state.flip_h
 		animated_sprite.animation = segment_animation_dict[current_state.segment_type]
 		animated_sprite.rotation = current_state.rotation
+
+	update_debug_arrows()
 
 
 func get_segment_state() -> SegmentState:
@@ -132,3 +139,70 @@ func get_segment_state() -> SegmentState:
 
 		_:
 			return SegmentState.new(SegmentType.ERROR, 0)
+
+
+# -------------------------------------------
+# DEBUG
+# -------------------------------------------
+
+@export_group("Debug")
+@export var show_debug_arrow: bool = false:
+	set(value):
+		show_debug_arrow = value
+		update_debug_arrows()
+@export var debug_arrow_size: float = 20.0:
+	set(value):
+		debug_arrow_size = value
+		update_debug_arrows()
+@export var debug_next_color: Color = Color.GREEN:
+	set(value):
+		debug_next_color = value
+		update_debug_arrows()
+@export var debug_previous_color: Color = Color.RED:
+	set(value):
+		debug_previous_color = value
+		update_debug_arrows()
+
+var next_arrow_node: DebugArrow
+var previous_arrow_node: DebugArrow
+
+
+func get_arrow_vector(direction: Direction) -> Vector2:
+	match direction:
+		Direction.UP:
+			return Vector2.UP * debug_arrow_size
+		Direction.DOWN:
+			return Vector2.DOWN * debug_arrow_size
+		Direction.LEFT:
+			return Vector2.LEFT * debug_arrow_size
+		Direction.RIGHT:
+			return Vector2.RIGHT * debug_arrow_size
+		Direction.NULL:
+			return Vector2.ZERO
+		_:
+			return Vector2.ZERO
+
+
+func create_next_arrow_node():
+	next_arrow_node = DebugArrowScene.instantiate() as DebugArrow
+	add_child(next_arrow_node)
+
+
+func create_previous_arrow_node():
+	previous_arrow_node = DebugArrowScene.instantiate() as DebugArrow
+	add_child(previous_arrow_node)
+
+
+func update_debug_arrows():
+	if not next_arrow_node:
+		create_next_arrow_node()
+	if not previous_arrow_node:
+		create_previous_arrow_node()
+
+	next_arrow_node.vector = get_arrow_vector(next)
+	next_arrow_node.color = debug_next_color
+	next_arrow_node.visible = show_debug_arrow
+
+	previous_arrow_node.vector = get_arrow_vector(previous)
+	previous_arrow_node.color = debug_previous_color
+	previous_arrow_node.visible = show_debug_arrow

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bb6evvyq3hwqa"]
+
+[ext_resource type="Script" uid="uid://we33dww4ltwu" path="res://debug/debug-arrow/debug_arrow.gd" id="1_jt8yk"]
+
+[node name="DebugArrows" type="Node2D"]
+script = ExtResource("1_jt8yk")
+direction = Vector2(0, 0)
+color = Color(0, 0.6039216, 0.5372549, 1)
