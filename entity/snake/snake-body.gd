@@ -114,7 +114,7 @@ func get_current_head_direction():
 	var head_coordinate = segments.back()
 	var before_head_coordinate = segments[segments.size() - 2]
 
-	return calculate_direction(head_coordinate, before_head_coordinate)
+	return calculate_direction(before_head_coordinate, head_coordinate)
 
 
 func move(direction: Direction):

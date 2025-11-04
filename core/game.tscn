@@ -9,4 +9,10 @@ zoom = Vector2(7, 7)
 
 [node name="Snake" parent="." instance=ExtResource("1_d3un6")]
 
+[node name="SnakeBody" parent="Snake" index="1"]
+segments = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(2, 1), Vector2i(3, 1), Vector2i(3, 0)])
+
+[node name="SnakeHead" parent="Snake" index="2"]
+position = Vector2(24, 0)
+
 [editable path="Snake"]
