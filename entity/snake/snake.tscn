@@ -1,12 +1,28 @@
-[gd_scene load_steps=3 format=3 uid="uid://cpr4jvl3yf1pa"]
+[gd_scene load_steps=6 format=3 uid="uid://cpr4jvl3yf1pa"]
 
 [ext_resource type="Script" uid="uid://bncaycddel7o4" path="res://entity/snake/snake-body.gd" id="1_inra4"]
 [ext_resource type="PackedScene" uid="uid://pmey5u8ejpu1" path="res://entity/snake-segment/snake-segment.tscn" id="2_817rc"]
+[ext_resource type="Script" uid="uid://yvvt4n8wvld7" path="res://entity/snake/snake_head.gd" id="3_vuec6"]
+[ext_resource type="Script" uid="uid://bu1slu12xjxnq" path="res://entity/snake/snake_controller.gd" id="4_5jmja"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8hhum"]
+radius = 3.8
 
 [node name="Snake" type="Node2D"]
 
-[node name="SnakeBody" type="Node" parent="."]
+[node name="SnakeController" type="Node" parent="."]
+script = ExtResource("4_5jmja")
+
+[node name="SnakeBody" type="Node" parent="." node_paths=PackedStringArray("snake_head")]
 script = ExtResource("1_inra4")
+snake_head = NodePath("../SnakeHead")
 segment_scene = ExtResource("2_817rc")
 segments = Array[Vector2i]([Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(2, 1), Vector2i(3, 1)])
 debug_arrow_size = 10.0
+
+[node name="SnakeHead" type="Area2D" parent="."]
+position = Vector2(24, 8)
+script = ExtResource("3_vuec6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SnakeHead"]
+shape = SubResource("CircleShape2D_8hhum")

@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GridConfigs="*res://config/grid-configs.gd"
+GridManager="*res://managers/grid-manager.gd"
 
 [rendering]
 

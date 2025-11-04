@@ -1,18 +1,28 @@
 @tool
 extends Node
 
+class_name SnakeBody
+
 const Direction = preload("res://core/utils/direction.gd").Direction
+@export var snake_head: SnakeHead
 
 @export var segment_scene: PackedScene
 @export var segments: Array[Vector2i] = []:
 	set(new_value):
 		segments = new_value
-		sync_nodes()
+		sync_segment_nodes()
+		sync_snake_head()
 
 var segment_nodes: Array[SnakeSegment] = []
 
 
-func sync_nodes() -> void:
+func sync_snake_head():
+	var head_coordinate = segments.back()
+	if head_coordinate:
+		snake_head.position = GridManager.get_coordinate_position(head_coordinate)
+
+
+func sync_segment_nodes() -> void:
 	sync_nodes_count()
 	sync_nodes_positions()
 	sync_nodes_snake_segments()
@@ -36,7 +46,7 @@ func sync_nodes_positions():
 
 	for index in range(segment_nodes.size()):
 		var coordinate = segments[index]
-		segment_nodes[index].position = coordinate * GridConfigs.GRID_SIZE
+		segment_nodes[index].position = GridManager.get_coordinate_position(coordinate)
 
 
 func sync_nodes_snake_segments():
@@ -47,8 +57,6 @@ func sync_nodes_snake_segments():
 		var current_seg = get_segment(index)
 		var next_seg = get_segment(index + 1)
 
-		print("ITER", index, prev_seg, current_seg, next_seg)
-
 		var prev_direction = Direction.NULL
 		if prev_seg != null and current_seg != null:
 			prev_direction = calculate_direction(current_seg, prev_seg)
@@ -56,7 +64,6 @@ func sync_nodes_snake_segments():
 		var next_direction = Direction.NULL
 		if next_seg != null and current_seg != null:
 			next_direction = calculate_direction(current_seg, next_seg)
-		print("DIRS %s %s" % [prev_direction, next_direction])
 
 		snake_segment_node.set_directions(prev_direction, next_direction)
 
@@ -70,8 +77,6 @@ func get_segment(index: int):
 
 
 func calculate_direction(from: Vector2i, to: Vector2i):
-	print("calc_dir", from, to)
-
 	if from.x < to.x and from.y == to.y:
 		return Direction.RIGHT
 	if from.x > to.x and from.y == to.y:
