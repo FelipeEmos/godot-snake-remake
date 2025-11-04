@@ -10,19 +10,23 @@ radius = 3.8
 
 [node name="Snake" type="Node2D"]
 
-[node name="SnakeController" type="Node" parent="."]
+[node name="SnakeController" type="Node" parent="." node_paths=PackedStringArray("snake_body", "timer")]
 script = ExtResource("4_5jmja")
+snake_body = NodePath("../SnakeBody")
+timer = NodePath("../Timer")
 
 [node name="SnakeBody" type="Node" parent="." node_paths=PackedStringArray("snake_head")]
 script = ExtResource("1_inra4")
 snake_head = NodePath("../SnakeHead")
 segment_scene = ExtResource("2_817rc")
-segments = Array[Vector2i]([Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(2, 1), Vector2i(3, 1)])
 debug_arrow_size = 10.0
 
 [node name="SnakeHead" type="Area2D" parent="."]
-position = Vector2(24, 8)
+position = Vector2(16, 0)
 script = ExtResource("3_vuec6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SnakeHead"]
 shape = SubResource("CircleShape2D_8hhum")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true

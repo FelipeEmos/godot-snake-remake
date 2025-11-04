@@ -4,7 +4,9 @@
 
 [node name="Game" type="Node2D"]
 
-[node name="Snake" parent="." instance=ExtResource("1_d3un6")]
-
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(7, 7)
+
+[node name="Snake" parent="." instance=ExtResource("1_d3un6")]
+
+[editable path="Snake"]

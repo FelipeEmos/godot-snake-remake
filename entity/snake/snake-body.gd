@@ -6,14 +6,36 @@ class_name SnakeBody
 const Direction = preload("res://core/utils/direction.gd").Direction
 @export var snake_head: SnakeHead
 
+signal on_self_collide
+
 @export var segment_scene: PackedScene
-@export var segments: Array[Vector2i] = []:
+@export var segments: Array[Vector2i] = [
+	Vector2i(0, 0),
+	Vector2i(1, 0),
+	Vector2i(2, 0),
+]:
 	set(new_value):
 		segments = new_value
-		sync_segment_nodes()
-		sync_snake_head()
+		_on_update_segments()
 
 var segment_nodes: Array[SnakeSegment] = []
+
+
+func _on_update_segments():
+	check_self_collision()
+	sync_segment_nodes()
+	sync_snake_head()
+
+
+func _enter_tree() -> void:
+	_on_update_segments()
+
+
+func check_self_collision():
+	for i in range(segments.size()):
+		for j in range(i + 1, segments.size()):
+			if segments[i] == segments[j]:
+				on_self_collide.emit()
 
 
 func sync_snake_head():
@@ -88,13 +110,30 @@ func calculate_direction(from: Vector2i, to: Vector2i):
 	return Direction.NULL
 
 
-func sync_nodes_debug_arrows():
-	for index in range(segment_nodes.size()):
-		var snake_segment = segment_nodes[index]
-		snake_segment.show_debug_arrow = show_debug_arrow
-		snake_segment.debug_arrow_size = debug_arrow_size
-		snake_segment.debug_next_color = debug_next_color
-		snake_segment.debug_previous_color = debug_previous_color
+func get_current_head_direction():
+	var head_coordinate = segments.back()
+	var before_head_coordinate = segments[segments.size() - 2]
+
+	return calculate_direction(head_coordinate, before_head_coordinate)
+
+
+func move(direction: Direction):
+	var head_coordinate = segments.back()
+	var ajustment = Vector2i.ZERO
+	match direction:
+		Direction.RIGHT:
+			ajustment = Vector2i(1, 0)
+		Direction.LEFT:
+			ajustment = Vector2i(-1, 0)
+		Direction.DOWN:
+			ajustment = Vector2i(0, 1)
+		Direction.UP:
+			ajustment = Vector2i(0, -1)
+
+	var new_head_coordinate = head_coordinate + ajustment
+	var new_segments = segments.slice(1)
+	new_segments.append(new_head_coordinate)
+	segments = new_segments
 
 
 # -------------------------------------------
@@ -118,3 +157,12 @@ func sync_nodes_debug_arrows():
 	set(value):
 		debug_previous_color = value
 		sync_nodes_debug_arrows()
+
+
+func sync_nodes_debug_arrows():
+	for index in range(segment_nodes.size()):
+		var snake_segment = segment_nodes[index]
+		snake_segment.show_debug_arrow = show_debug_arrow
+		snake_segment.debug_arrow_size = debug_arrow_size
+		snake_segment.debug_next_color = debug_next_color
+		snake_segment.debug_previous_color = debug_previous_color
