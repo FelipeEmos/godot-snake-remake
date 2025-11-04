@@ -15,8 +15,12 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process_physics(_delta: float) -> void:
-	pass
+func _physics_process(_delta: float) -> void:
+	var input_direction = get_input_direction()
+	if input_direction != Direction.NULL and can_press_move(input_direction):
+		var moved = try_move(input_direction)
+		if moved:
+			timer.start()
 
 
 func _on_timer_timeout() -> void:
@@ -33,16 +37,30 @@ const opposit_directions = [
 ]
 
 
-func can_move(_direction: Direction) -> bool:
-	return true
+func get_input_direction():
+	if Input.is_action_just_pressed("up"):
+		return Direction.UP
+	if Input.is_action_just_pressed("left"):
+		return Direction.LEFT
+	if Input.is_action_just_pressed("right"):
+		return Direction.RIGHT
+	if Input.is_action_just_pressed("down"):
+		return Direction.DOWN
+	return Direction.NULL
 
 
 func can_press_move(direction: Direction) -> bool:
-	var current_head_direction = snake_body.get_current_head_direction()
+	if !can_move(direction):
+		return false
 
+	var current_head_direction = snake_body.get_current_head_direction()
 	if opposit_directions.has([direction, current_head_direction]):
 		return false
 
+	return true
+
+
+func can_move(_direction: Direction) -> bool:
 	return true
 
 
