@@ -1,24 +1,62 @@
-[gd_scene load_steps=6 format=3 uid="uid://cpr4jvl3yf1pa"]
+[gd_scene load_steps=8 format=3 uid="uid://cpr4jvl3yf1pa"]
 
 [ext_resource type="Script" uid="uid://bncaycddel7o4" path="res://entity/snake/snake-body.gd" id="1_inra4"]
 [ext_resource type="PackedScene" uid="uid://pmey5u8ejpu1" path="res://entity/snake-segment/snake-segment.tscn" id="2_817rc"]
 [ext_resource type="Script" uid="uid://yvvt4n8wvld7" path="res://entity/snake/snake_head.gd" id="3_vuec6"]
 [ext_resource type="Script" uid="uid://bu1slu12xjxnq" path="res://entity/snake/snake_controller.gd" id="4_5jmja"]
+[ext_resource type="SpriteFrames" uid="uid://b2acjic6thy4y" path="res://entity/snake-segment/snake-segment.tres" id="4_6pb4k"]
+[ext_resource type="Script" uid="uid://crmmyf1jj1l3k" path="res://entity/snake-segment/snake_segment.gd" id="4_8hhum"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8hhum"]
 radius = 3.8
 
 [node name="Snake" type="Node2D"]
 
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
 [node name="SnakeController" type="Node" parent="." node_paths=PackedStringArray("snake_body", "timer")]
 script = ExtResource("4_5jmja")
 snake_body = NodePath("../SnakeBody")
 timer = NodePath("../Timer")
 
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.9
+autostart = true
+
 [node name="SnakeBody" type="Node" parent="." node_paths=PackedStringArray("snake_head")]
 script = ExtResource("1_inra4")
 snake_head = NodePath("../SnakeHead")
 segment_scene = ExtResource("2_817rc")
+debug_arrow_size = 10.0
+
+[node name="SnakeSegment 120056112" type="AnimatedSprite2D" parent="SnakeBody" instance=ExtResource("2_817rc")]
+z_index = 1
+rotation = 1.5707964
+sprite_frames = ExtResource("4_6pb4k")
+animation = &"tail"
+script = ExtResource("4_8hhum")
+next = 8
+debug_arrow_size = 10.0
+
+[node name="SnakeSegment 2391796042" type="AnimatedSprite2D" parent="SnakeBody" instance=ExtResource("2_817rc")]
+z_index = 1
+position = Vector2(8, 0)
+rotation = 1.5707964
+sprite_frames = ExtResource("4_6pb4k")
+animation = &"body"
+script = ExtResource("4_8hhum")
+previous = 4
+next = 8
+debug_arrow_size = 10.0
+
+[node name="SnakeSegment 4118358902" type="AnimatedSprite2D" parent="SnakeBody" instance=ExtResource("2_817rc")]
+z_index = 1
+position = Vector2(16, 0)
+rotation = 1.5707964
+sprite_frames = ExtResource("4_6pb4k")
+animation = &"head"
+script = ExtResource("4_8hhum")
+previous = 4
 debug_arrow_size = 10.0
 
 [node name="SnakeHead" type="Area2D" parent="."]
@@ -28,6 +66,4 @@ script = ExtResource("3_vuec6")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SnakeHead"]
 shape = SubResource("CircleShape2D_8hhum")
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 0.9
-autostart = true
+[connection signal="body_entered" from="SnakeHead" to="SnakeHead" method="_on_body_entered"]

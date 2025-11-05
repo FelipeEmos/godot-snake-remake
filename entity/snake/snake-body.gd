@@ -45,22 +45,45 @@ func sync_snake_head():
 
 
 func sync_segment_nodes() -> void:
+	clear_children_not_segment_nodes()
 	sync_nodes_count()
-	sync_nodes_positions()
 	sync_nodes_snake_segments()
+	sync_nodes_positions()
 	sync_nodes_debug_arrows()
 
 
-func sync_nodes_count() -> void:
-	while segment_nodes.size() < segments.size():
-		var new_node = segment_scene.instantiate() as SnakeSegment
-		add_child(new_node)
-		segment_nodes.append(new_node)
+func clear_children_not_segment_nodes() -> void:
+	var children = get_children()
+	if children.size() == segment_nodes.size():
+		return
 
-	while segment_nodes.size() > segments.size():
-		var node_to_remove = segment_nodes.pop_back()
-		if is_instance_valid(node_to_remove):
-			node_to_remove.queue_free()
+	for child: Node2D in children:
+		if not segment_nodes.has(child) and is_instance_valid(child):
+			child.queue_free()
+
+
+func sync_nodes_count() -> void:
+	var size_diff = segment_nodes.size() - segments.size()
+	if size_diff == 0:
+		return
+
+	var initial_segment_nodes_size = segment_nodes.size()
+
+	if size_diff > 0:
+		for i in range(segments.size(), segment_nodes.size()):
+			var node_to_remove = segment_nodes[i]
+			if is_instance_valid(node_to_remove):
+				node_to_remove.queue_free()
+
+	segment_nodes.resize(segments.size())
+
+	if size_diff < 0:
+		for i in range(initial_segment_nodes_size, segments.size()):
+			var new_node = segment_scene.instantiate() as SnakeSegment
+			add_child(new_node)
+			new_node.owner = get_tree().edited_scene_root
+			new_node.name = "SnakeSegment " + str(randi())
+			segment_nodes[i] = new_node
 
 
 func sync_nodes_positions():
@@ -74,6 +97,7 @@ func sync_nodes_positions():
 func sync_nodes_snake_segments():
 	for index in range(segment_nodes.size()):
 		var snake_segment_node = segment_nodes[index]
+		# snake_segment_node.name = "SnakeSegment " + str(index)
 
 		var prev_seg = get_segment(index - 1)
 		var current_seg = get_segment(index)

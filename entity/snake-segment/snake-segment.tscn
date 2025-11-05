@@ -1,107 +1,16 @@
-[gd_scene load_steps=12 format=3 uid="uid://pmey5u8ejpu1"]
+[gd_scene load_steps=3 format=3 uid="uid://pmey5u8ejpu1"]
 
 [ext_resource type="Script" uid="uid://crmmyf1jj1l3k" path="res://entity/snake-segment/snake_segment.gd" id="1_6g8xw"]
-[ext_resource type="Texture2D" uid="uid://b2rfn78xi1h1d" path="res://assets/snake.png" id="1_w4rv2"]
+[ext_resource type="SpriteFrames" uid="uid://b2acjic6thy4y" path="res://entity/snake-segment/snake-segment.tres" id="1_l5gmu"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6g8xw"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(40, 24, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_60hhl"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(0, 8, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hund8"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(8, 8, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k1v75"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(8, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kerhy"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(16, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ds8ic"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(24, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h2ty1"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(16, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ugapj"]
-atlas = ExtResource("1_w4rv2")
-region = Rect2(0, 16, 8, 8)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_jwa1m"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6g8xw")
-}],
-"loop": true,
-"name": &"_error",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_60hhl")
-}],
-"loop": true,
-"name": &"body",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hund8")
-}],
-"loop": true,
-"name": &"body_corner",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k1v75")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kerhy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ds8ic")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h2ty1")
-}],
-"loop": true,
-"name": &"head",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ugapj")
-}],
-"loop": true,
-"name": &"tail",
-"speed": 5.0
-}]
-
-[node name="SnakePart" type="Node2D" node_paths=PackedStringArray("animated_sprite")]
+[node name="SnakePart" type="AnimatedSprite2D"]
 z_index = 1
+rotation = 4.712389
+sprite_frames = ExtResource("1_l5gmu")
+animation = &"body_corner"
 script = ExtResource("1_6g8xw")
-previous = 2
+previous = 1
 next = 4
-animated_sprite = NodePath("AnimatedSprite2D")
-show_debug_arrow = true
 debug_arrow_size = 7.27
 debug_next_color = Color(0, 0.52156866, 0.8666667, 1)
 debug_previous_color = Color(0.7921569, 0, 0, 1)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-unique_name_in_owner = true
-rotation = 4.712389
-sprite_frames = SubResource("SpriteFrames_jwa1m")
-animation = &"body_corner"
-autoplay = "head"
-flip_h = true

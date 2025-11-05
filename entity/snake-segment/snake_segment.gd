@@ -1,5 +1,5 @@
 @tool
-extends Node2D
+extends AnimatedSprite2D
 class_name SnakeSegment
 
 const Direction = preload("res://core/utils/direction.gd").Direction
@@ -15,8 +15,6 @@ const DebugArrowScene = preload("res://debug/debug-arrow/debug-arrow.tscn")
 		next = value
 		update_current_state()
 
-@export var animated_sprite: AnimatedSprite2D
-
 
 func set_directions(_previous: Direction, _next: Direction):
 	previous = _previous
@@ -24,7 +22,6 @@ func set_directions(_previous: Direction, _next: Direction):
 
 
 func _ready() -> void:
-	assert(animated_sprite)
 	if not Engine.is_editor_hint():
 		update_current_state()
 
@@ -70,10 +67,9 @@ var current_state: SegmentState
 func update_current_state():
 	current_state = get_segment_state()
 
-	if animated_sprite:
-		animated_sprite.flip_h = current_state.flip_h
-		animated_sprite.animation = segment_animation_dict[current_state.segment_type]
-		animated_sprite.rotation = current_state.rotation
+	self.flip_h = current_state.flip_h
+	self.animation = segment_animation_dict[current_state.segment_type]
+	self.rotation = current_state.rotation
 
 	update_debug_arrows()
 
